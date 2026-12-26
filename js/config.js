@@ -5,6 +5,6 @@
  * File ini tidak boleh berisi API key atau rahasia apa pun.
  */
 const CONFIG = {
-  GAS_URL: 'Thttps://script.google.com/macros/s/AKfycbwr-ZBcf9Cv3SagawxRwugUSICExn2A1DcdV75xv4Vb3WNHrt8WUJM1TQyP-trIAroW/exec',
+  GAS_URL: 'https://script.google.com/macros/s/AKfycbwr-ZBcf9Cv3SagawxRwugUSICExn2A1DcdV75xv4Vb3WNHrt8WUJM1TQyP-trIAroW/exec',
   TIMEOUT_MS: 60000
 };
