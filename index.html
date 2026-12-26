@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SMART TEACHER · Integrated Teaching Administration &amp; Learning Platform</title>
+  <meta name="description" content="SMART TEACHER membantu guru SD menyusun RPM, LKM, media, asesmen, jurnal, dan laporan pembelajaran dalam satu platform.">
+  <meta name="theme-color" content="#1e40af">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="img/ikon-64.png">
+  <link rel="apple-touch-icon" href="img/ikon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/documents.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- ========== LOGIN ========== -->
+  <main class="login" id="login">
+    <div class="login-kartu">
+      <div class="login-merek">
+        <img class="logo-kotak" src="img/ikon.png" alt="" width="46" height="46">
+        <div><strong>SMART TEACHER</strong><span>Integrated Teaching Administration &amp; Learning Platform</span></div>
+      </div>
+      <h1>Selamat datang</h1>
+      <p class="sub">Masukkan kode akses pribadi Anda untuk membuka perangkat pembelajaran.</p>
+      <form id="form-login" novalidate>
+        <div class="field">
+          <label for="kode">Kode akses</label>
+          <div class="input-ikon">
+            <input class="input" id="kode" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false">
+            <button type="button" class="btn-ikon" id="toggle-kode" aria-label="Tampilkan kode akses"><i data-lucide="eye"></i></button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-utama btn-blok" id="btn-login" style="margin-top:16px">Masuk</button>
+        <p class="login-galat" id="login-galat" role="alert"></p>
+      </form>
+    </div>
+    <p class="kredit">This website was created by AHMAD SHOLEH, S.Pd.</p>
+  </main>
+
+  <!-- ========== APLIKASI ========== -->
+  <div class="aplikasi" id="aplikasi" hidden>
+    <div class="latar-sidebar" id="latar-sidebar"></div>
+    <aside class="sidebar" id="sidebar" aria-label="Menu utama">
+      <div class="sidebar-merek">
+        <img class="logo-kotak" src="img/ikon.png" alt="" width="46" height="46">
+        <div><strong>SMART TEACHER</strong><span>Integrated Teaching Administration &amp; Learning Platform</span></div>
+      </div>
+      <nav class="nav" id="nav"></nav>
+      <div class="sidebar-bawah">
+        <div class="pengguna">
+          <div class="avatar" id="avatar">G</div>
+          <div><strong id="pengguna-nama">Guru</strong><span id="pengguna-sekolah"></span></div>
+        </div>
+        <button type="button" class="btn tombol-keluar" id="btn-keluar"><i data-lucide="log-out"></i> Keluar</button>
+      </div>
+    </aside>
+
+    <div class="konten">
+      <header class="topbar">
+        <button type="button" class="btn-ikon tombol-menu" id="btn-menu" aria-label="Buka menu"><i data-lucide="menu"></i></button>
+        <h2 id="judul-halaman">Dashboard</h2>
+        <span class="chip kuning sembunyi-hp" id="chip-tp" hidden></span>
+      </header>
+      <main class="halaman" id="halaman"></main>
+      <footer class="kredit">This website was created by AHMAD SHOLEH, S.Pd.</footer>
+    </div>
+  </div>
+
+  <div id="area-toast" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/mapel.js"></script>
+  <script src="js/modul.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/pemetaan.js"></script>
+  <script src="js/rpm.js"></script>
+  <script src="js/lkm.js"></script>
+  <script src="js/bersama.js"></script>
+  <script src="js/media-desain.js"></script>
+  <script src="js/media.js"></script>
+  <script src="js/asesmen.js"></script>
+  <script src="js/jurnal.js"></script>
+  <script src="js/bank-kokurikuler.js"></script>
+  <script src="js/kokurikuler.js"></script>
+  <script src="js/rpm-kokurikuler.js"></script>
+  <script src="js/jurnal-kokurikuler.js"></script>
+  <script src="js/perangkat-data.js"></script>
+  <script src="js/perangkat-ajar.js"></script>
+  <script src="js/barcode.js"></script>
+  <script src="js/kesiswaan.js"></script>
+  <script src="js/kartu-aset.js"></script>
+  <script src="js/pemindai.js"></script>
+  <script src="js/penilaian.js"></script>
+  <script src="js/laporan.js"></script>
+  <script src="js/rekap.js"></script>
+  <script src="js/arsip.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
