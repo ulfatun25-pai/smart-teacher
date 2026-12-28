@@ -772,7 +772,7 @@ function ttdXl(l, o, kanan) {
   const s = o.s, baris = function (kiri, teks, g) { const sel = []; sel[1] = [kiri, g]; sel[kanan] = [teks, g]; barisXl(l, sel); };
   barisXl(l, []);
   baris('Mengetahui,', (s.kota_dokumen || '……………') + ', ' + (o.tanggal ? tanggalPanjang(o.tanggal) : '………………'));
-  baris('Kepala Sekolah', 'Guru Kelas ' + ROMAWI_KELAS[o.kelas]);
+  baris('Kepala Sekolah', jabatanGuru(s, 'Guru Kelas ' + ROMAWI_KELAS[o.kelas]));
   barisXl(l, []); barisXl(l, []); barisXl(l, []);
   baris(s.kepala_sekolah || '……………………', s.nama_guru || '……………………', { b: 1, u: 1 });
   baris('NIP. ' + (s.nip_kepala || '-'), 'NIP. ' + (s.nip || '-'));

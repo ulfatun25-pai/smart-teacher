@@ -118,7 +118,7 @@ function htmlDokumenLaporan(d, s) {
   isi += '<h2>Ringkasan</h2>' + (String(d.ringkasan || '').trim() ? teksKeHtml(d.ringkasan) : '<p class="kosong">-</p>') +
     '<h2>Tindak lanjut / rekomendasi</h2>' + (String(d.rekomendasi || '').trim() ? teksKeHtml(d.rekomendasi) : '<p class="kosong">-</p>') +
     '<table class="ttd"><tr><td>Mengetahui,<br>Kepala Sekolah<div class="ruang"></div><b><u>' + esc(s.kepala_sekolah || '..............................') + '</u></b><br>' + (s.nip_kepala ? 'NIP. ' + esc(s.nip_kepala) : '') + '</td>' +
-    '<td>' + esc(s.kota_dokumen ? s.kota_dokumen + ', ' : '') + esc(tanggalPanjang(h && h.dibuat ? String(h.dibuat).slice(0, 10) : hariIniJurnal())) + '<br>Guru<div class="ruang"></div><b><u>' + esc(s.nama_guru || '..............................') + '</u></b><br>' + (s.nip ? 'NIP. ' + esc(s.nip) : '') + '</td></tr></table>';
+    '<td>' + esc(s.kota_dokumen ? s.kota_dokumen + ', ' : '') + esc(tanggalPanjang(h && h.dibuat ? String(h.dibuat).slice(0, 10) : hariIniJurnal())) + '<br>' + esc(jabatanGuru(s, 'Guru')) + '<div class="ruang"></div><b><u>' + esc(s.nama_guru || '..............................') + '</u></b><br>' + (s.nip ? 'NIP. ' + esc(s.nip) : '') + '</td></tr></table>';
   return '<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>Laporan pembelajaran</title><style>' + CSS_DOKUMEN + cssLaporan() + '</style></head><body>' + isi + '</body></html>';
 }
 

@@ -104,7 +104,7 @@ function htmlDokumenRk(p, s) {
     semua +
     '<div class="akhir"><h2>E. ASESMEN PEMBELAJARAN</h2>' + dua(28, [['1. Asesmen Formatif<br>(Selama Proses)', butir(p.formatif)], ['2. Asesmen Sumatif<br>(' + (n > 1 ? 'Akhir Tema' : 'Akhir Pertemuan') + ')', butir(p.sumatif)]]) +
     '<table class="ttd"><tr><td>Mengetahui,<br>Kepala Sekolah' + nama(s.kepala_sekolah, s.nip_kepala) + '</td><td>' + esc(s.kota_dokumen || '..................') + ', ' + esc(tanggalPanjang(p.tanggal) || '........................') +
-    '<br>Guru Kelas ' + esc(p.kelas) + nama(s.nama_guru, s.nip) + '</td></tr></table></div>';
+    '<br>' + esc(jabatanGuru(s, 'Guru Kelas ' + p.kelas)) + nama(s.nama_guru, s.nip) + '</td></tr></table></div>';
   return '<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>RPM Kokurikuler ' + esc(p.tema) + '</title><style>' + CSS_RK + '</style></head><body>' + body + '</body></html>';
 }
 

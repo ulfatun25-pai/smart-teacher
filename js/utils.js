@@ -146,3 +146,10 @@ async function denganLoading(tombol, fn) {
   tombol.innerHTML = 'Memproses…';
   try { return await fn(); } finally { tombol.disabled = false; tombol.innerHTML = asal; muatIkon(); }
 }
+
+// Sebutan pada tanda tangan. Bila "Mata pelajaran" diisi di Pengaturan (guru mapel),
+// semua cetakan memakai "Guru <mapel>"; bila kosong, sebutan bawaan dipakai.
+function jabatanGuru(s, bawaan) {
+  const m = String((s && s.mapel_guru) || '').trim().replace(/^guru(\s+|$)/i, '');
+  return m ? 'Guru ' + m : bawaan;
+}

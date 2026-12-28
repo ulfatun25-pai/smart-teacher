@@ -50,7 +50,7 @@ function elemenCp(fase, mapel) {
 function htmlTtdPerangkat(s, kelas, tanggal) {
   const nama = function (n) { return '<div class="nm">' + (n ? esc(n) : '……………………………') + '</div>'; };
   return '<table class="ttd"><tr><td>Mengetahui,<br>Kepala Sekolah<div class="ruang"></div>' + nama(s.kepala_sekolah) + '<div>NIP. ' + esc(s.nip_kepala || '-') + '</div></td>' +
-    '<td class="kanan"><div class="blok">' + esc(s.kota_dokumen || '……………') + ', ' + esc(tanggal ? tanggalPanjang(tanggal) : '………………') + '<br>Guru Kelas ' + (ROMAWI_KELAS[kelas] || '') +
+    '<td class="kanan"><div class="blok">' + esc(s.kota_dokumen || '……………') + ', ' + esc(tanggal ? tanggalPanjang(tanggal) : '………………') + '<br>' + esc(jabatanGuru(s, 'Guru Kelas ' + (ROMAWI_KELAS[kelas] || ''))) +
     '<div class="ruang"></div>' + nama(s.nama_guru) + '<div>NIP. ' + esc(s.nip || '-') + '</div></div></td></tr></table>';
 }
 const CSS_PA = '*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:0 auto;color:#000;background:#fff;line-height:1.3;padding:8mm}@media print{body{padding:0}}' +

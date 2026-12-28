@@ -453,7 +453,7 @@ function htmlDokumenRpm(d, s) {
     (refGuru.length > 1 ? '<p class="judul"><b>Refleksi Guru</b></p><ol>' + refGuru.slice(0, -1).map(butir).join('') + '</ol>' : '') +
     '<div class="akhir">' + (refGuru.length > 1 ? '<ol start="' + refGuru.length + '">' + butir(refGuru[refGuru.length - 1]) + '</ol>' : '<p><b>Refleksi Guru</b></p>' + ol(d.refleksi_guru)) +
     '<table class="ttd"><tr><td>Mengetahui,<br>Kepala ' + esc(s.nama_sekolah || '') + '<div class="ruang"></div>' + nama(s.kepala_sekolah) + '<br>' + nip(s.nip_kepala) + '</td>' +
-    '<td>' + esc(s.kota_dokumen ? s.kota_dokumen + ', ' : '') + esc(tgl) + '<br>Guru ' + (d.kelas ? 'Kelas ' + esc(String(KELAS_ROMAWI[d.kelas] || d.kelas).split(' ')[0]) : 'Mata Pelajaran') +
+    '<td>' + esc(s.kota_dokumen ? s.kota_dokumen + ', ' : '') + esc(tgl) + '<br>' + esc(jabatanGuru(s, 'Guru ' + (d.kelas ? 'Kelas ' + String(KELAS_ROMAWI[d.kelas] || d.kelas).split(' ')[0] : 'Mata Pelajaran'))) +
     '<div class="ruang"></div>' + nama(s.nama_guru) + '<br>' + nip(s.nip) + '</td></tr></table></div>';
 
   return '<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>RPM ' + esc(d.mapel || '') + '</title><style>' + CSS_RPM + '</style></head><body>' + body + '</body></html>';

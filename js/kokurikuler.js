@@ -102,7 +102,7 @@ function htmlDokumenKoku(p, s) {
       '</td><td>' + esc(m.integrasi) + '</td><td class="c">' + (jp ? jp + ' JP' : '') + '</td></tr>';
   });
   const ttd = '<tr><td class="ttd" colspan="7"><table class="ttd"><tr><td>Mengetahui,<br>Kepala Sekolah<div class="ruang"></div><b><u>' + esc(s.kepala_sekolah || titik) + '</u></b><br>NIP. ' + esc(s.nip_kepala || '-') +
-    '</td><td style="padding-left:120pt">' + esc(s.kota_dokumen || '..................') + ', ' + esc(tanggalPanjang(p.tanggal_ttd) || '........................') + '<br>Guru Kelas ' + esc(ANGKA_ROMAWI_KOKU[p.kelas] || '') +
+    '</td><td style="padding-left:120pt">' + esc(s.kota_dokumen || '..................') + ', ' + esc(tanggalPanjang(p.tanggal_ttd) || '........................') + '<br>' + esc(jabatanGuru(s, 'Guru Kelas ' + (ANGKA_ROMAWI_KOKU[p.kelas] || ''))) +
     '<div class="ruang"></div><b><u>' + esc(s.nama_guru || titik) + '</u></b><br>NIP. ' + esc(s.nip || '-') + '</td></tr></table></td></tr>';
   const terakhir = baris.pop();
 

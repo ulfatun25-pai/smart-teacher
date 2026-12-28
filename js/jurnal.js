@@ -252,7 +252,7 @@ function bagianJurnal_(daftar, s, minggu) {
   const ttd = '<tr><td class="ttd" colspan="7"><table class="t2"><tr>' +
     '<td>Mengetahui,<br>Kepala ' + esc(s.nama_sekolah || 'Sekolah') + '<br><br><br><br><b>' + esc(s.kepala_sekolah || titik) + '</b><br><b>NIP. ' + esc(s.nip_kepala || titik) + '</b></td>' +
     '<td>' + esc(s.kota_dokumen || '..................') + ', ' + (minggu ? esc(tanggalPanjang(minggu.sampaiSekolah)) : '.............................. ' + esc(String(d0.tanggal || '').slice(0, 4))) +
-    '<br>Guru Kelas ' + esc(kelas) + ' / Guru Mata Pelajaran<br><br><br><br><b>' + esc(s.nama_guru || titik) + '</b><br><b>NIP. ' + esc(s.nip || titik) + '</b></td></tr></table></td></tr>';
+    '<br>' + esc(jabatanGuru(s, 'Guru Kelas ' + kelas + ' / Guru Mata Pelajaran')) + '<br><br><br><br><b>' + esc(s.nama_guru || titik) + '</b><br><b>NIP. ' + esc(s.nip || titik) + '</b></td></tr></table></td></tr>';
   // Tanda tangan diikat dengan baris terakhir agar tidak terlempar sendirian ke halaman baru.
   const terakhir = baris.pop();
 
@@ -344,7 +344,7 @@ function htmlRekapJurnal(items, bulan, s) {
     (daftar.length ? '<table class="data"><tr><th>No</th><th>Tanggal</th><th>Mata pelajaran</th><th>Kelas</th><th>Materi</th><th>Hadir</th><th>Tidak hadir</th><th>Status</th></tr>' +
       daftar.map(function (x, i) { return '<tr><td class="c">' + (i + 1) + '</td><td>' + esc(tanggalIndo(x.tanggal)) + '</td><td>' + esc(x.mapel) + '</td><td class="c">' + esc(x.kelas) + '</td><td>' + esc(x.materi || '') + '</td><td class="c">' + esc(x.hadir === '' || x.hadir === undefined ? '-' : x.hadir) + '</td><td class="c">' + esc(x.tidak_hadir === '' || x.tidak_hadir === undefined ? '-' : x.tidak_hadir) + '</td><td class="c">' + esc(x.status) + '</td></tr>'; }).join('') + '</table>' : '<p class="kosong">-</p>') +
     '<table class="ttd"><tr><td>Mengetahui,<br>Kepala Sekolah<div class="ruang"></div><b><u>' + esc(s.kepala_sekolah || '..............................') + '</u></b></td>' +
-    '<td>' + esc(s.kota_dokumen ? s.kota_dokumen + ', ' : '') + '..............................<br>Guru<div class="ruang"></div><b><u>' + esc(s.nama_guru || '..............................') + '</u></b></td></tr></table>';
+    '<td>' + esc(s.kota_dokumen ? s.kota_dokumen + ', ' : '') + '..............................<br>' + esc(jabatanGuru(s, 'Guru')) + '<div class="ruang"></div><b><u>' + esc(s.nama_guru || '..............................') + '</u></b></td></tr></table>';
   return '<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>Rekap jurnal</title><style>' + CSS_DOKUMEN + cssJurnal() + '</style></head><body>' + body + '</body></html>';
 }
 

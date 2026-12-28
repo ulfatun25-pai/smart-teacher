@@ -109,7 +109,7 @@ function htmlDokumenJk(j, s) {
     '<div class="akhir"><h2>REKAPITULASI CAPAIAN &amp; TINDAK LANJUT (BAHAN DESKRIPSI RAPOR)</h2><table class="g rekap">' + col([50, 50]) +
     '<tbody><tr>' + sel('l', 'Capaian Umum Kelas') + sel('', teks(j.capaian)) + '</tr><tr>' + sel('l', 'Rencana Tindak Lanjut') + sel('', teks(j.tindak_lanjut)) + '</tr></tbody>' + kaki(2) + '</table>' +
     '<table class="ttd"><tr><td>Mengetahui,<br>Kepala Sekolah' + nama(s.kepala_sekolah, s.nip_kepala) + '</td><td>' + esc(s.kota_dokumen || '..................') + ', ' + esc(tanggalPanjang(j.tanggal_ttd) || '........................') +
-    '<br>Guru Pendamping / Wali Kelas ' + esc(kelas) + nama(j.pendamping, j.pendamping === s.nama_guru ? s.nip : '') + '</td></tr></table></div>';
+    '<br>' + esc(jabatanGuru(s, 'Guru Pendamping / Wali Kelas ' + kelas)) + nama(j.pendamping, j.pendamping === s.nama_guru ? s.nip : '') + '</td></tr></table></div>';
   return '<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>Jurnal Kokurikuler ' + esc(j.judul) + '</title><style>' + CSS_JK + '</style></head><body>' + body + '</body></html>';
 }
 

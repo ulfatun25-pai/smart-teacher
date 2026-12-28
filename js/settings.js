@@ -65,7 +65,8 @@ Halaman.pengaturan = {
       '<form id="form-pengaturan" novalidate>' +
       bagian('user-round', 'Identitas Guru', 'Nama dan nomor identitas pada dokumen.', '<div class="form-grid">' +
         f('nama_guru', 'Nama guru', s.nama_guru, { placeholder: 'Nama lengkap beserta gelar' }) +
-        f('nip', 'NIP / NUPTK', s.nip, { opsional: true, inputmode: 'numeric', hint: 'Boleh dikosongkan bila tidak diperlukan.' }) + '</div>') +
+        f('nip', 'NIP / NUPTK', s.nip, { opsional: true, inputmode: 'numeric', hint: 'Boleh dikosongkan bila tidak diperlukan.' }) +
+        f('mapel_guru', 'Mata pelajaran (khusus guru mapel)', s.mapel_guru, { opsional: true, penuh: true, placeholder: 'Contoh: PAI', hint: 'Bila diisi, tanda tangan di semua cetakan tertulis "Guru &lt;mapel&gt;". Guru kelas cukup mengosongkannya.' }) + '</div>') +
       bagian('school', 'Sekolah', 'Identitas sekolah untuk kop dan tanda tangan dokumen.', '<div class="form-grid">' +
         f('nama_sekolah', 'Nama sekolah', s.nama_sekolah) +
         f('kota_dokumen', 'Kota penandatanganan', s.kota_dokumen, { placeholder: 'Contoh: Surabaya' }) +
@@ -132,7 +133,7 @@ Halaman.pengaturan = {
       e.preventDefault();
       const ambil = function (id) { return root.querySelector('#' + id).value.trim(); };
       const data = {
-        nama_guru: ambil('nama_guru'), nip: ambil('nip'), nama_sekolah: ambil('nama_sekolah'), kota_dokumen: ambil('kota_dokumen'),
+        nama_guru: ambil('nama_guru'), nip: ambil('nip'), mapel_guru: ambil('mapel_guru'), nama_sekolah: ambil('nama_sekolah'), kota_dokumen: ambil('kota_dokumen'),
         alamat_sekolah: ambil('alamat_sekolah'), kepala_sekolah: ambil('kepala_sekolah'), nip_kepala: ambil('nip_kepala'),
         tahun_pelajaran: ambil('tahun_pelajaran'), semester: ambil('semester'), ai_provider: ambil('ai_provider'), ai_model: ambil('ai_model'), ai_provider_gambar: ambil('ai_provider_gambar'), ai_model_gambar: ambil('ai_model_gambar'), logo_data: logo
       };
